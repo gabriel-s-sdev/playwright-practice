@@ -31,6 +31,11 @@ jobs:
                   # 7. Execute your test script!
                   - name: Run Playwright tests
                     run: npx playwright test
+                    env:
+                          CONDUIT_URL: ${{ secrets.CONDUIT_URL }}
+                          CONDUIT_API_URL: ${{ secrets.CONDUIT_API_URL }}
+                          USER_EMAIL: ${{ secrets.USER_EMAIL }}
+                          USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
 
                   # 8. Take the HTML report and save it as a downloadable ZIP file
                   - name: Upload HTML report
